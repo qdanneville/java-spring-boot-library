@@ -1,10 +1,8 @@
 package com.bibliotheque.api.controller;
 
+import com.bibliotheque.api.dto.LivreRequest;
 import com.bibliotheque.api.entity.Livre;
 import com.bibliotheque.api.service.LivreService;
-
-import jakarta.validation.Valid;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -36,8 +34,8 @@ public class LivreController {
 
     // POST /api/livres → Créer un nouveau livre
     @PostMapping
-    public ResponseEntity<Livre> createLivre(@Valid @RequestBody Livre livre) {
-        Livre nouveauLivre = livreService.createLivre(livre);
+    public ResponseEntity<Livre> createLivre(@RequestBody LivreRequest request) {
+        Livre nouveauLivre = livreService.createLivre(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(nouveauLivre);  // HTTP 201
     }
 

@@ -1,6 +1,9 @@
 package com.bibliotheque.api.service;
 
+import com.bibliotheque.api.dto.LivreRequest;
+import com.bibliotheque.api.entity.Auteur;
 import com.bibliotheque.api.entity.Livre;
+import com.bibliotheque.api.repository.AuteurRepository;
 import com.bibliotheque.api.repository.LivreRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -8,26 +11,35 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
-@Service    // Indique que cette classe est un service Spring
+@Service
 public class LivreService {
 
-    @Autowired    // Spring injecte automatiquement le repository
+    @Autowired
     private LivreRepository livreRepository;
 
-    // Récupérer tous les livres
+    @Autowired
+    private AuteurRepository auteurRepository;
+
     public List<Livre> getAllLivres() {
         return livreRepository.findAll();
     }
 
-    // Récupérer un livre par son ID
     public Optional<Livre> getLivreById(Long id) {
         return livreRepository.findById(id);
     }
 
-    // Créer un nouveau livre
-    public Livre createLivre(Livre livre) {
-        // Règle métier : l'ISBN doit être unique
-        // (vous pouvez ajouter des validations ici)
+    public Livre createLivre(LivreRequest request) {
+        Livre livre = new Livre();
+        livre.setTitre(request.getTitre());
+        livre.setIsbn(request.getIsbn());
+        livre.setCategorie(request.getCategorie());
+
+        if (request.getAuteurId() != null) {
+            Auteur auteur = auteurRepository.findById(request.getAuteurId())
+                    .orElseThrow(() -> new IllegalArgumentException("Auteur introuvable avec l'id : " + request.getAuteurId()));
+            livre.setAuteur(auteur);
+        }
+
         return livreRepository.save(livre);
     }
 

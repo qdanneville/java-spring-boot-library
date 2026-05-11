@@ -34,6 +34,8 @@ public class LivreService {
         livre.setIsbn(request.getIsbn());
         livre.setCategorie(request.getCategorie());
 
+        System.err.println(livre);
+
         if (request.getAuteurId() != null) {
             Auteur auteur = auteurRepository.findById(request.getAuteurId())
                     .orElseThrow(() -> new IllegalArgumentException("Auteur introuvable avec l'id : " + request.getAuteurId()));

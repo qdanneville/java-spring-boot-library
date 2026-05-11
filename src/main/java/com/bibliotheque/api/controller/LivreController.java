@@ -35,6 +35,7 @@ public class LivreController {
     // POST /api/livres → Créer un nouveau livre
     @PostMapping
     public ResponseEntity<Livre> createLivre(@RequestBody LivreRequest request) {
+        System.err.println(request);
         Livre nouveauLivre = livreService.createLivre(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(nouveauLivre);  // HTTP 201
     }
